@@ -17,4 +17,15 @@ export class ShoppingListService {
     this.ingredients.push(ingredient);
     this.ingredientsChanged.emit(this.ingredients.slice());
   }
+
+  addIngredients(ingredients: Ingredient[]) {
+    //  Something about this isn't the best way bec it would emit a lot of events?
+    //for (let ingredient of ingredients) {
+    //this.addIngredient(ingredient);
+    //}
+
+    //  Wheras this emits it all in a single go:
+    this.ingredients.push(...ingredients);
+    this.ingredientsChanged.emit(this.ingredients.slice());
+  }
 }
